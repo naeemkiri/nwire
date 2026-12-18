@@ -5,15 +5,14 @@ module.exports = async function handler(req, res) {
   }
   const base = process.env.NEON_AUTH_BASE_URL;
   if (!base) return res.status(500).json({ error: "Authentication is not configured" });
-  const url = base.replace(/\\/$/, "") + "/sign-up/email";
+  const authBase = base.endsWith("/") ? base.slice(0, -1) : base;
+  const url = authBase + "/sign-up/email";
   try {
     const headers = { accept: req.headers.accept || "application/json" };
     if (req.headers.cookie) headers.cookie = req.headers.cookie;
     if (req.headers["content-type"]) headers["content-type"] = req.headers["content-type"];
     const init = { method: req.method, headers, redirect: "manual" };
-    if (!["GET", "HEAD"].includes(req.method)) {
-      init.body = typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
-    }
+    if (!["GET", "HEAD"].includes(req.method)) init.body = typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
     const upstream = await fetch(url, init);
     const body = await upstream.arrayBuffer();
     const cookies = typeof upstream.headers.getSetCookie === "function" ? upstream.headers.getSetCookie() : [];
