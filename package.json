@@ -1,0 +1,12 @@
+{
+  "name": "neural-wire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neural Wire — technology intelligence by ITZKEYDE",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}
